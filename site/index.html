@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="USD and Gold economic calendar with Pakistan Standard Time, event impact and market watchlist.">
+  <title>USD & Gold News Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="USD and Gold News Center home">
+      <span class="brand-mark">N</span><span><b>MARKET</b><small>NEWS CENTER</small></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span><span id="feed-status">CONNECTING TO CALENDAR</span><span class="divider">|</span><span id="clock">--:--:-- PKT</span></div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">MACRO EVENT INTELLIGENCE <span>•</span> PAKISTAN TIME</div>
+        <h1>USD <em>&</em> GOLD<br><span>NEWS CENTER</span></h1>
+        <p class="hero-copy">Economic events that can move the dollar, major FX pairs and XAU/USD — organized in Pakistan Standard Time.</p>
+      </div>
+      <div class="hero-side">
+        <div class="date-label">LOCAL MARKET DATE</div>
+        <div id="today-date" class="big-date">--</div>
+        <div class="next-event-label">NEXT SCHEDULED EVENT</div>
+        <div id="next-event" class="next-event">Loading calendar…</div>
+        <div id="next-countdown" class="countdown">--:--:--</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Calendar overview">
+      <article class="stat-card"><span class="stat-label">TODAY</span><strong id="stat-today">—</strong><small>scheduled events</small></article>
+      <article class="stat-card high"><span class="stat-label">HIGH IMPACT</span><strong id="stat-high">—</strong><small>events in loaded week</small></article>
+      <article class="stat-card medium"><span class="stat-label">MEDIUM IMPACT</span><strong id="stat-medium">—</strong><small>events in loaded week</small></article>
+      <article class="stat-card"><span class="stat-label">LAST UPDATED</span><strong id="stat-updated">—</strong><small>calendar feed</small></article>
+    </section>
+
+    <section class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Calendar date filter">
+        <button class="tab active" data-range="today">Today</button>
+        <button class="tab" data-range="tomorrow">Tomorrow</button>
+        <button class="tab" data-range="week">This week</button>
+        <button class="tab" data-range="all">All loaded</button>
+      </div>
+      <div class="filters">
+        <select id="impact-filter" aria-label="Filter by impact"><option value="all">All impact</option><option value="High">High impact</option><option value="Medium">Medium impact</option></select>
+        <select id="currency-filter" aria-label="Filter by currency"><option value="all">All currencies</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CNY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option></select>
+        <input id="search-filter" type="search" placeholder="Search events…" aria-label="Search events">
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <div class="table-heading">
+        <div><span class="section-kicker">ECONOMIC CALENDAR</span><h2 id="list-heading">Today's events</h2></div>
+        <span id="event-count" class="event-count">0 EVENTS</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>TIME · PKT</th><th>EVENT</th><th>CCY</th><th>IMPACT</th><th>FORECAST</th><th>PREVIOUS</th><th>ACTUAL</th><th>MARKET WATCH</th></tr></thead>
+          <tbody id="events-body"><tr><td colspan="8" class="empty">Loading economic calendar…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>No events match these filters.</div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card"><div class="card-icon">◷</div><div><h3>Event reminders</h3><p>Optional cloud push reminders are attempted approximately 30 minutes before each High or Medium impact event when configured. Scheduled workflow timing can be delayed, so this is not a guaranteed alarm.</p></div></article>
+      <article class="info-card"><div class="card-icon gold-icon">◆</div><div><h3>Gold & USD watchlist</h3><p>Watch actual versus forecast, US Treasury yields, Fed rate expectations and the dollar reaction. An event's impact label does not predict price direction.</p></div></article>
+    </section>
+
+    <footer>
+      <div><b>MARKET NEWS CENTER</b><span>Personal trading reference · PKT (UTC+5)</span></div>
+      <p id="source-note">Calendar data is loading. Confirm critical release times with the original publisher. Scheduled calendar data does not cover every geopolitical headline.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
