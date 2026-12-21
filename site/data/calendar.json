@@ -1,0 +1,6 @@
+{
+  "fetched_at": null,
+  "source": "Forex Factory weekly JSON via FairEconomy (unofficial public feed)",
+  "events": [],
+  "error": "Initial calendar fetch pending. Run the GitHub Actions workflow."
+}
