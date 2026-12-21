@@ -1,6 +1,84 @@
 {
-  "fetched_at": null,
+  "fetched_at": "2026-12-21T18:17:48+00:00",
   "source": "Forex Factory weekly JSON via FairEconomy (unofficial public feed)",
-  "events": [],
-  "error": "Initial calendar fetch pending. Run the GitHub Actions workflow."
+  "events": [
+    {
+      "id": "2f0bf046f6a4099e2e45",
+      "title": "CB Consumer Confidence",
+      "country": "USD",
+      "date": "2026-12-22T10:00:00-05:00",
+      "impact": "Medium",
+      "forecast": "101.6",
+      "previous": "103.3",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "ea13a624668172fc36fc",
+      "title": "GDP m/m",
+      "country": "CAD",
+      "date": "2026-12-23T08:30:00-05:00",
+      "impact": "High",
+      "forecast": "0.2%",
+      "previous": "-0.3%",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "70782765262e48bd22a8",
+      "title": "Core PCE Price Index m/m",
+      "country": "USD",
+      "date": "2026-12-23T08:30:00-05:00",
+      "impact": "High",
+      "forecast": "0.2%",
+      "previous": "0.3%",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "2079ef3bc62011a8da4d",
+      "title": "Final GDP q/q",
+      "country": "USD",
+      "date": "2026-12-23T08:30:00-05:00",
+      "impact": "High",
+      "forecast": "4.3%",
+      "previous": "4.3%",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "e6fe665ceb11b2a6cc83",
+      "title": "Final GDP Price Index q/q",
+      "country": "USD",
+      "date": "2026-12-23T08:30:00-05:00",
+      "impact": "Medium",
+      "forecast": "1.9%",
+      "previous": "1.9%",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "29aaa2fe2f39385ec1cd",
+      "title": "BOJ Gov Ueda Speaks",
+      "country": "JPY",
+      "date": "2026-12-23T20:05:00-05:00",
+      "impact": "High",
+      "forecast": "",
+      "previous": "",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "0ece1b71ee4d44a1dfc1",
+      "title": "Tokyo Core CPI y/y",
+      "country": "JPY",
+      "date": "2026-12-24T18:30:00-05:00",
+      "impact": "Medium",
+      "forecast": "3.2%",
+      "previous": "2.9%",
+      "actual": "",
+      "url": ""
+    }
+  ],
+  "error": null
 }
