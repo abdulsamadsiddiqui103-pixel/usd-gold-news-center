@@ -1,7 +1,18 @@
 {
-  "fetched_at": "2026-12-28T09:43:23+00:00",
+  "fetched_at": "2026-12-28T20:23:25+00:00",
   "source": "Forex Factory weekly JSON via FairEconomy (unofficial public feed)",
   "events": [
+    {
+      "id": "a780206dc0402441e8c2",
+      "title": "President Trump Speaks",
+      "country": "USD",
+      "date": "2026-12-28T09:30:00-05:00",
+      "impact": "Medium",
+      "forecast": "",
+      "previous": "",
+      "actual": "",
+      "url": ""
+    },
     {
       "id": "26ecc7ce9760fb4e2946",
       "title": "FOMC Meeting Minutes",
