@@ -1,0 +1,15 @@
+export type NewsItem = { id: string; title: string; link: string; source: string; publishedAt: string; impact: 'High'|'Medium'|'Low'; currency: string; summary: string };
+const FEEDS = [
+  { name: 'Federal Reserve', url: 'https://www.federalreserve.gov/feeds/press_all.xml' },
+  { name: 'BLS', url: 'https://www.bls.gov/feed/news_release/empsit.rss' },
+  { name: 'CNBC Markets', url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html' },
+  { name: 'Investing.com', url: 'https://www.investing.com/rss/news_25.rss' },
+];
+function decode(s: string) { return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+function tag(xml: string, name: string) { const m = xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i')); return m ? decode(m[1]) : ''; }
+function classify(title: string): NewsItem['impact'] { const t=title.toLowerCase(); if (/fed|fomc|interest rate|rate decision|cpi|inflation|nonfarm|payroll|unemployment|powell|pce|gdp/.test(t)) return 'High'; if (/dollar|treasury|bond|jobs|wage|retail sales|manufacturing| ism |pmi|gold/.test(t)) return 'Medium'; return 'Low'; }
+export async function getNews(): Promise<NewsItem[]> {
+ const all = await Promise.all(FEEDS.map(async f => { try { const r=await fetch(f.url,{next:{revalidate:300},headers:{'User-Agent':'AurumDesk/1.0 news-reader'}}); if(!r.ok) return []; const xml=await r.text(); return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].slice(0,20).map(([_,item])=>{ const title=tag(item,'title'); const link=tag(item,'link') || (item.match(/<link[^>]*href=["']([^"']+)/i)?.[1]??''); const publishedAt=tag(item,'pubDate')||tag(item,'dc:date')||new Date().toISOString(); return {id:link||title,title,link,source:f.name,publishedAt,impact:classify(title),currency:'USD',summary:tag(item,'description').slice(0,320)} as NewsItem; }); } catch { return []; } }));
+ return all.flat().filter(x=>x.title&&x.link).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,60);
+}
+export function analyzeHeadline(title:string) { const t=title.toLowerCase(); let bias='Mixed / unclear', reason='Headline alone is insufficient; confirm the release details and market reaction.', risk='Wait for actual data and price confirmation.'; if(/higher than expected|surges|accelerates|hotter|stronger than expected|rate hike/.test(t)){bias='Potentially bearish for Gold';reason='Stronger US data or a more hawkish rate outlook can support the USD and yields, pressuring non-yielding gold.';risk='Watch DXY and US Treasury yields; avoid assuming an automatic move.';} else if(/lower than expected|slows|weakens|falls|cooler|rate cut/.test(t)){bias='Potentially bullish for Gold';reason='Weaker US data or a more dovish rate outlook can weigh on the USD and yields, supporting gold.';risk='Check whether the market had already priced in the result.';} return {bias,reason,risk}; }

@@ -1,53 +1,30 @@
-# USD & Gold News Center
+# Aurum Desk — Gold & Forex Intelligence
 
-A dark economic-calendar dashboard with Pakistan Standard Time (PKT), hosted on GitHub Pages. A scheduled GitHub Actions workflow refreshes the calendar and can send optional ntfy push alerts.
+A dark Next.js dashboard for XAU/USD and USD-focused market monitoring. It includes a market quote adapter, forex session clocks, public RSS news headlines, transparent rule-based headline context, a provider-backed economic calendar, and optional Telegram/ntfy notifications.
 
-## Features
+## Run locally
 
-- Today, tomorrow, next 7 days and all-loaded calendar views.
-- High/Medium impact filters and currency search.
-- PKT event times, forecast, previous and actual values when supplied by the source.
-- Next-event countdown.
-- Best-effort reminder approximately 30 minutes before each High/Medium event.
-- Optional daily 8:00 AM PKT digest.
-- Website is public; alerts are private to the ntfy topic you configure.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## Data source limitation
+Open http://localhost:3000. Without `TWELVEDATA_API_KEY`, price quotes are simulated and labelled as simulated. Never treat them as live market prices.
 
-The first version uses the public weekly JSON calendar feed at `https://nfs.faireconomy.media/ff_calendar_thisweek.json`, an unofficial Forex Factory-compatible feed hosted by FairEconomy. It is not a contractual/official production API and can be delayed, incomplete, rate-limited or unavailable. This first version covers scheduled economic-calendar events for USD and selected major currencies; it does **not** comprehensively monitor unscheduled geopolitical headlines. Verify important releases with the original publisher.
+## Optional integrations
 
-An impact label is not a directional trading signal. Actual price response depends on the result versus expectations, positioning, yields, liquidity and other conditions.
+- **Twelve Data**: add `TWELVEDATA_API_KEY` for market quotes. Free-tier symbol coverage and quotas can change; check your provider dashboard.
+- **Economic calendar**: add `FMP_API_KEY`. Calendar results depend on the provider's current endpoint and plan entitlement. If unavailable, the UI says so rather than fabricating events.
+- **Telegram**: set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+- **ntfy**: set `NTFY_TOPIC` to a long random topic name. Public ntfy topics are not private; do not put secrets or personal data in them.
 
-## Publish the website
+## Alerts on GitHub Actions
 
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open **Actions → Refresh calendar, send alerts and publish dashboard**.
-4. Select **Run workflow** once. After a successful deployment, find the public website URL in **Settings → Pages** or the workflow deployment summary.
+Deploy the app and add repository Actions secrets `AURUM_APP_URL` and `CRON_SECRET`. The latter must match the app's `CRON_SECRET` environment variable. The workflow checks public RSS headlines every 15 minutes. GitHub scheduled jobs are best-effort and may be delayed; this is not a guaranteed pre-release alarm.
 
-The workflow deploys the contents of the `site/` folder. No laptop or local Python installation is required.
+## Important limitations
 
-## Optional push notifications (one-time setup)
+Headline impact classification and gold context are deterministic keyword rules, not AI, investment advice, or a reliable price forecast. The economic calendar requires a provider key; no fake events are generated. Browser push notifications and persistent database-backed read/watchlist state are not included in this build.
 
-1. Install the **ntfy** app on your phone or open the ntfy web client.
-2. Choose a long, random, hard-to-guess topic and subscribe to it in the app. Treat this topic like a password.
-3. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Create a secret named `NTFY_TOPIC` and paste the exact topic as its value.
-5. Run the workflow manually once. The daily digest is sent during the 8:00–8:44 AM PKT window; event reminders are attempted when the scheduled event is approximately 30 minutes away.
-
-Do not put the topic in a public file or commit it. Anyone who knows a public ntfy topic can publish to or subscribe to it.
-
-## Timing and reliability
-
-- The workflow checks every five minutes. GitHub scheduled workflows can be delayed, especially during periods of high load; reminders are best-effort, not guaranteed alarms.
-- The feed is downloaded no more than once every 30 minutes to reduce unnecessary requests.
-- If the feed is unavailable, the last cached calendar is retained and the site shows a warning.
-- GitHub Pages and the calendar are public. Do not place API keys, personal data or the notification topic in `site/`.
-- The site only reports data available in the feed; missing forecasts/actuals are shown as unavailable rather than guessed.
-
-## Project layout
-
-- `site/` — public website.
-- `scripts/update_calendar.py` — feed refresh, PKT conversion and push reminder logic.
-- `.github/workflows/calendar.yml` — scheduled refresh and Pages deployment.
-- `data/` — generated calendar cache and alert de-duplication state.
+See `SETUP-URDU.md` for the Urdu setup guide.

@@ -1,0 +1,16 @@
+name: Aurum Desk News Alerts
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  check-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check headlines and send configured notifications
+        env:
+          APP_URL: ${{ secrets.AURUM_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$APP_URL" || (echo 'Missing AURUM_APP_URL secret' && exit 1)
+          curl --fail --silent --show-error -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/alerts/check"

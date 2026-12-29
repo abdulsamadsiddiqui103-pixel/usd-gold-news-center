@@ -1,0 +1,4 @@
+import type { ReactNode } from "react";
+import { NavLink } from "./NavLink";
+const NAV_ITEMS=[{href:"/",label:"Dashboard"},{href:"/news",label:"News"},{href:"/calendar",label:"Calendar"},{href:"/watchlist",label:"Watchlist"}];
+export function Shell({children}:{children:ReactNode}){return <div className="flex min-h-screen flex-col md:flex-row"><aside className="flex items-center gap-1 overflow-x-auto border-b border-hairline bg-panel p-3 md:w-56 md:flex-col md:items-stretch md:overflow-visible md:border-b-0 md:border-r md:p-4"><div className="hidden px-3 pb-6 md:block"><p className="text-sm font-semibold tracking-tight text-text">Aurum <span className="text-gold">Desk</span></p><p className="mt-0.5 text-xs text-text-faint">Gold &amp; forex intelligence</p></div>{NAV_ITEMS.map(item=><NavLink key={item.href} href={item.href} label={item.label}/>)}</aside><main className="flex-1 p-4 md:p-8">{children}</main></div>;}
