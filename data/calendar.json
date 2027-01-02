@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T23:56:54+00:00",
+  "fetched_at": "2027-01-02T05:50:50+00:00",
   "source": "Forex Factory weekly JSON via FairEconomy (unofficial public feed)",
   "events": [
     {
@@ -19,6 +19,17 @@
       "country": "USD",
       "date": "2026-12-30T14:00:00-05:00",
       "impact": "High",
+      "forecast": "",
+      "previous": "",
+      "actual": "",
+      "url": ""
+    },
+    {
+      "id": "9ca260ddcbcbc80d27b8",
+      "title": "President Trump Speaks",
+      "country": "USD",
+      "date": "2027-01-02T09:00:00-05:00",
+      "impact": "Medium",
       "forecast": "",
       "previous": "",
       "actual": "",
